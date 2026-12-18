@@ -18,7 +18,7 @@ const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
 // Sample app stuff start
 app.get('/', (req, res) => {
-    res.sendFile('public/customers.html', { root: __dirname });
+    res.sendFile('public/fakemons.html', { root: __dirname });
 });
 
 app.get('/fakemons', async (req, res) => {
