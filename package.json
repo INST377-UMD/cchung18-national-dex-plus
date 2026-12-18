@@ -1,0 +1,28 @@
+{
+  "name": "cchung18-national-dex-plus",
+  "version": "1.0.0",
+  "description": "INST377 semester project",
+  "homepage": "https://github.com/INST377-UMD/cchung18-national-dex-plus#readme",
+  "bugs": {
+    "url": "https://github.com/INST377-UMD/cchung18-national-dex-plus/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/INST377-UMD/cchung18-national-dex-plus.git"
+  },
+  "license": "ISC",
+  "author": "Connor Chung",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon -e '*'",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "body-parser": "^2.4.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "nodemon": "^3.1.14"
+  }
+}
