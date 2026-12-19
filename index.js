@@ -1,7 +1,9 @@
+import { convertMany } from "convert";
+
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
-// const { isValidStateAbbreviation } = require('usa-state-validator');
+const { convertMany } = require("convert");
 const dotenv = require('dotenv');
 
 const app = express();
@@ -16,9 +18,20 @@ const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
-// Sample app stuff start
 app.get('/', (req, res) => {
-    res.sendFile('public/fakemons.html', { root: __dirname });
+    res.sendFile('public/homepage.html', { root: __dirname });
+});
+
+app.get('/fakemon_list', (req, res) => {
+    res.sendFile('public/fakemon_list.html', { root: __dirname });
+});
+
+app.get('/pokemon_list', (req, res) => {
+    res.sendFile('public/pokemon_list.html', { root: __dirname });
+});
+
+app.get('/pokemon_search', (req, res) => {
+    res.sendFile('public/pokemon_search.html', { root: __dirname });
 });
 
 app.get('/fakemons', async (req, res) => {
@@ -46,15 +59,7 @@ app.post('/fakemon', async (req, res) => {
     const fakemon_name = req.body.fakemon_name;
     const fakemon_type1 = req.body.fakemon_type1;
     const fakemon_type2 = req.body.fakemon_type2;
-
-    // if (!isValidStateAbbreviation(state)) {
-    //     console.log(`State: ${state} is Invalid`);
-    //     res.statusCode = 400;
-    //     res.json({
-    //     message: `${state} is not a valid 2 Letter Abbreviation for a state`,
-    //     });
-    //     return;
-    // }
+    const creator_initials = req.body.creator_initials;
 
     const { data, error } = await supabase
         .from('fakemons')
@@ -63,6 +68,7 @@ app.post('/fakemon', async (req, res) => {
             fakemon_name: fakemon_name,
             fakemon_type1: fakemon_type1,
             fakemon_type2: fakemon_type2,
+            creator_initials: creator_initials,
         },
         ])
         .select();
@@ -78,7 +84,6 @@ app.post('/fakemon', async (req, res) => {
         res.json(data);
     }
 });
-// Sample app stuff end
 
 app.listen(port, () => {
     console.log(`App is available on port: ${port}`);

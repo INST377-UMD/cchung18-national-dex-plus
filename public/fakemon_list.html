@@ -1,0 +1,79 @@
+<html>
+    <head>
+        <title>Fakémon List</title>
+        <link rel="stylesheet" href="stylesheet.css">
+        <script type="module" src="new.js"></script>
+        <meta charset="UTF-8">
+    </head>
+
+    <body>
+        <a href = "/homepage.html" style = "color: inherit; text-decoration: none;"><img src="https://static.vecteezy.com/system/resources/thumbnails/014/391/893/small/home-icon-isolated-on-transparent-background-black-symbol-for-your-design-free-png.png" style = "width: 125px;"></a>
+        <nav id = "main-nav" style = "margin-top: 5px;">
+            <a href = "/homepage.html" style = "color: inherit; text-decoration: none">Home/About</a>
+            <a href = "/pokemon_list.html" style = "color: inherit; text-decoration: none">Poke&#769;dex</a>
+            <a href = "/fakemon_list.html" style = "color: inherit; text-decoration: none">Custom Fake&#769;mon</a>
+        </nav>
+        <h1>List of user added Fake&#769;mons</h1>
+        <h3>Create your own here!</h3>
+        <form onsubmit = "createFakemon(); return false;">
+            <label for="fakemonName">Fake&#769;mon Name: </label>
+            <input type="text" id="fakemonName" required>
+            <br>
+            <label for="firstType">First Type: </label>
+            <select id="firstType">
+                <option value="normal">Normal</option>
+                <option value="grass">Grass</option>
+                <option value="fire">Fire</option>
+                <option value="water">Water</option>
+                <option value="electric">Electric</option>
+                <option value="bug">Bug</option>
+                <option value="flying">Flying</option>
+                <option value="rock">Rock</option>
+                <option value="poison">Poison</option>
+                <option value="ground">Ground</option>
+                <option value="ice">Ice</option>
+                <option value="fighting">Fighting</option>
+                <option value="psychic">Psychic</option>
+                <option value="ghost">Ghost</option>
+                <option value="dragon">Dragon</option>
+                <option value="dark">Dark</option>
+                <option value="steel">Steel</option>
+                <option value="fairy">Fairy</option>
+            </select>
+            <br>
+            <label for="secondType">Second Type: </label>
+            <select id="secondType">
+                <option value="none">None</option>
+                <option value="normal">Normal</option>
+                <option value="grass">Grass</option>
+                <option value="fire">Fire</option>
+                <option value="water">Water</option>
+                <option value="electric">Electric</option>
+                <option value="bug">Bug</option>
+                <option value="flying">Flying</option>
+                <option value="rock">Rock</option>
+                <option value="poison">Poison</option>
+                <option value="ground">Ground</option>
+                <option value="ice">Ice</option>
+                <option value="fighting">Fighting</option>
+                <option value="psychic">Psychic</option>
+                <option value="ghost">Ghost</option>
+                <option value="dragon">Dragon</option>
+                <option value="dark">Dark</option>
+                <option value="steel">Steel</option>
+                <option value="fairy">Fairy</option>
+            </select>
+            <br>
+            <label for="creatorInitials">Your Initials: </label>
+            <input type="text" id="creatorInitials" maxlength="2" required>
+            <br>
+            <br>
+            <input type="submit" name="Add Fakemon">
+        </form>
+        <div id="table-container"></div>
+        <footer style="text-align: center;">
+            <p>Poke&#769;mon and All Respective Names are Trademark & &copy; of Nintendo 1996-2026</p>
+            <a href="https://github.com/INST377-UMD/cchung18-national-dex-plus"><img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.pngmart.com%2Ffiles%2F23%2FGithub-Logo-PNG-Photos.png&f=1&nofb=1&ipt=7234039cfbe081919fe99bdd5dd6aa61541f1cc45247e6104468d439b51eabdd&ipo=images" style="width: 30px;"></a>
+        </footer>
+    </body>
+</html>
