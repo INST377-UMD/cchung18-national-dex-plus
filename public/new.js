@@ -31,7 +31,7 @@ async function getPokemon(i) {
 
     const pokemonImg = document.createElement("img");
     pokemonImg.src = pokemon.sprites.other["official-artwork"].front_default;
-    pokemonImg.loading = "lazy";
+    // pokemonImg.loading = "lazy";
 
     const pokemonName = document.createElement("p");
     const pokemonNumber = document.createElement("p");
@@ -58,6 +58,7 @@ async function getPokemon(i) {
     } else {
         pokemonName.textContent = species.name.charAt(0).toUpperCase() + species.name.slice(1);
     }
+    pokemonName.style.fontWeight = "bold";
 
     pokemonNumber.textContent = "#" + formatNumber(pokemon.id);
 
@@ -87,11 +88,35 @@ async function getPokemon(i) {
     return pokemonDiv;
 }
 
+const waitingText = document.getElementById("waiting-text");
+
+const loadingMessages = ["Please wait for all Pokémon to load.", "Please wait for all Pokémon to load..", "Please wait for all Pokémon to load..."];
+
+let waitingIndex = 0;
+let waitingAnimation;
+
+function animateWaitingText() {
+    waitingText.textContent = loadingMessages[waitingIndex];
+
+    const delay = waitingIndex === 2 ? 666 : 333;
+
+    waitingIndex++;
+
+    if (waitingIndex >= loadingMessages.length) {
+        waitingIndex = 0;
+    }
+
+    waitingAnimation = setTimeout(animateWaitingText, delay);
+}
+
+animateWaitingText();
+
 async function loadPokemon() {
     const batchSize = 25;
+    const fragment = document.createDocumentFragment();
 
     for (let start = 1; start < 1026; start += batchSize) {
-        const end = Math.min(start + batchSize, 1026);
+        const end = Math.min(start + batchSize, 1027);
         const promises = [];
 
         for (let i = start; i < end; i++) {
@@ -99,15 +124,18 @@ async function loadPokemon() {
         }
 
         const pokemonDivs = await Promise.all(promises);
-        const fragment = document.createDocumentFragment();
 
         for (const pokemonDiv of pokemonDivs) {
             fragment.appendChild(pokemonDiv);
         }
-
-        pokemonContainer.appendChild(fragment);
     }
+
+    clearTimeout(waitingAnimation);
+    pokemonContainer.appendChild(fragment);
+    waitingText.remove();
 }
+
+loadPokemon();
 
 function loadPokemonSlider() {
     for (let i = 0; i < 10; i++) {
@@ -123,6 +151,14 @@ function loadPokemonSlider() {
 
 // fakemon
 async function createFakemon() {
+    const firstTypeCheck = document.getElementById("firstType").value;
+    const secondTypeCheck = document.getElementById("secondType").value;
+
+    if (firstTypeCheck === secondTypeCheck) {
+        alert("Please select two different types.");
+        return;
+    }
+
     await fetch(`/fakemon`, {
         method: 'POST',
         body: JSON.stringify({

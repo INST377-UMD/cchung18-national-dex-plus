@@ -30,4 +30,7 @@ This website uses PokéAPI for Pokémon information and images. Documentation 
   - Also a way to avoid making 1025 API requests help
 - Optimization of loading the Pokédex page.
 - The ability to see images of additional Pokémon forms in their side panels (e.g. Mega Evolution, gender/regional variants, etc.). Preferably labeled, too.
+- More information in each Pokémon's side panel like evolution line, Pokédex entries, etc., as long as PokéAPI has the relevant information.
+- Shiny Pokémon toggle.
+- Bulbapedia links to each Pokémon on their side panel info.
 - Site settings, like dark mode and changing the number of Pokémon displayed per row in the Pokédex page.
