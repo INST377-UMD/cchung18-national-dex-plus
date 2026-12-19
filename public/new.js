@@ -2,9 +2,7 @@ import convert from "https://cdn.jsdelivr.net/npm/convert@8/+esm";
 
 // pokedex
 const pokemonContainer = document.getElementById("pokemon-container");
-const fragment = document.createDocumentFragment(); // get rid
 const overlay = document.getElementById("overlay");
-const sidePanel = document.getElementById("side-panel"); // get rid
 
 function formatNumber(num) {
     return num.toString().padStart(4, "0");

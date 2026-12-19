@@ -31,6 +31,3 @@ This website uses PokéAPI for Pokémon information and images. Documentation 
 - Optimization of loading the Pokédex page.
 - The ability to see images of additional Pokémon forms in their side panels (e.g. Mega Evolution, gender/regional variants, etc.). Preferably labeled, too.
 - Site settings, like dark mode and changing the number of Pokémon displayed per row in the Pokédex page.
-```
-f
-```
