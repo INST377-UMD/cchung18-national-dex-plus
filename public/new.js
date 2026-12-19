@@ -96,6 +96,10 @@ let waitingIndex = 0;
 let waitingAnimation;
 
 function animateWaitingText() {
+    if (!waitingText) {
+        return;
+    }
+
     waitingText.textContent = loadingMessages[waitingIndex];
 
     const delay = waitingIndex === 2 ? 666 : 333;
@@ -109,7 +113,9 @@ function animateWaitingText() {
     waitingAnimation = setTimeout(animateWaitingText, delay);
 }
 
-animateWaitingText();
+if (waitingText) {
+    animateWaitingText();
+}
 
 async function loadPokemon() {
     const batchSize = 25;
@@ -132,10 +138,10 @@ async function loadPokemon() {
 
     clearTimeout(waitingAnimation);
     pokemonContainer.appendChild(fragment);
-    waitingText.remove();
+    if (waitingText) {
+        waitingText.remove();
+    }
 }
-
-loadPokemon();
 
 function loadPokemonSlider() {
     for (let i = 0; i < 10; i++) {
@@ -235,14 +241,22 @@ async function loadFakemons() {
 }
 
 window.createFakemon = createFakemon;
-window.onload = function () {
-    loadPokemon();
-    loadFakemons();
-    loadPokemonSlider();
-};
-
-overlay.addEventListener("click", function(event) {
-    if (event.target === overlay) {
-        overlay.classList.remove("open");
+window.addEventListener("DOMContentLoaded", function () {
+    if (pokemonContainer) {
+        loadPokemon();
+    }
+    if (document.getElementById("table-container")) {
+        loadFakemons();
+    }
+    if (document.querySelector(".swiper")) {
+        loadPokemonSlider();
     }
 });
+
+if (overlay) {
+    overlay.addEventListener("click", function(event) {
+        if (event.target === overlay) {
+            overlay.classList.remove("open");
+        }
+    });
+}
