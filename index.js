@@ -1,9 +1,9 @@
-import { convertMany } from "convert";
+// import convert from "convert";
 
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
-const { convertMany } = require("convert");
+// const { convertMany } = require("convert");
 const dotenv = require('dotenv');
 
 const app = express();
@@ -52,14 +52,13 @@ app.get('/fakemons', async (req, res) => {
 });
 
 app.post('/fakemon', async (req, res) => {
-    console.log('Hello');
     console.log('Attempting to add Fakemon');
     console.log(`Request: ${JSON.stringify(req.body)}`);
 
-    const fakemon_name = req.body.fakemon_name;
-    const fakemon_type1 = req.body.fakemon_type1;
-    const fakemon_type2 = req.body.fakemon_type2;
-    const creator_initials = req.body.creator_initials;
+    const fakemon_name = req.body.fakemonName;
+    const fakemon_type1 = req.body.firstType;
+    const fakemon_type2 = req.body.secondType;
+    const creator_initials = req.body.creatorInitials;
 
     const { data, error } = await supabase
         .from('fakemons')
@@ -83,6 +82,14 @@ app.post('/fakemon', async (req, res) => {
         console.log(`Saved Data: ${JSON.stringify(data)}`);
         res.json(data);
     }
+});
+
+app.get('/convert', async (req, res) => {
+    const { default: convert } = await import("convert");
+
+    const result = convert(10, "meters").to("feet");
+
+    res.json(result);
 });
 
 app.listen(port, () => {

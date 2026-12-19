@@ -10,6 +10,10 @@ function formatNumber(num) {
     return num.toString().padStart(4, "0");
 }
 
+function getRandomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
 const mrMimeArray = ["mr-mime", "mr-rime"];
 const farfetchdArray = ["farfetchd", "sirfetchd"];
 const needHyphenArray = ["ho-oh", "porygon-z", "wo-chien", "chien-pao", "ting-lu", "chi-yu"];
@@ -107,19 +111,27 @@ async function loadPokemon() {
     }
 }
 
+function loadPokemonSlider() {
+    for (let i = 0; i < 10; i++) {
+        let randomPkmn = getRandomInt(1, 1025);
+        fetch(`https://pokeapi.co/api/v2/pokemon/${randomPkmn}`)
+            .then((response) => response.json())
+            .then((pokemon) => {
+                const pkmnImg = pokemon['sprites']['other']['official-artwork']['front_default'];
+                swiper.appendSlide(`<div class="swiper-slide"><img src=${pkmnImg}></div>`);
+            });
+    }
+}
+
 // fakemon
 async function createFakemon() {
     await fetch(`/fakemon`, {
         method: 'POST',
         body: JSON.stringify({
-            fakemonName: `${document.getElementById('fakemonName').value}`,
-            firstType: `${document.getElementById('firstType').value}`,
-            secondType: `${document.getElementById('secondType').value}`,
-            creatorInitials: `${document.getElementById('creatorInitials').value}`,
-            // fakemonName: `${document.getElementById('fakemonName').value.charAt(0).toUpperCase() + document.getElementById('fakemonName').name.slice(1)}`,
-            // firstType: `${document.getElementById('firstType').value.charAt(0).toUpperCase() + document.getElementById('firstType').name.slice(1)}`,
-            // secondType: `${document.getElementById('secondType').value.charAt(0).toUpperCase() + document.getElementById('secondType').name.slice(1)}`,
-            // creatorInitials: `${document.getElementById('creatorInitials').value.toUpperCase()}`,
+            fakemonName: `${document.getElementById('fakemonName').value.charAt(0).toUpperCase()}${document.getElementById('fakemonName').value.slice(1)}`,
+            firstType: `${document.getElementById('firstType').value.charAt(0).toUpperCase()}${document.getElementById('firstType').value.slice(1)}`,
+            secondType: `${document.getElementById('secondType').value.charAt(0).toUpperCase()}${document.getElementById('secondType').value.slice(1)}`,
+            creatorInitials: `${document.getElementById('creatorInitials').value.toUpperCase()}`,
         }),
         headers: {
             'content-type': 'application/json',
@@ -192,6 +204,7 @@ window.createFakemon = createFakemon;
 window.onload = function () {
     loadPokemon();
     loadFakemons();
+    loadPokemonSlider();
 };
 
 overlay.addEventListener("click", function(event) {
