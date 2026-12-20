@@ -2,7 +2,8 @@
     <head>
         <title>Pokémon List</title>
         <link rel="stylesheet" href="stylesheet.css">
-        <script type="module" src="new.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.1.0"></script>
+        <script type="module" src="natdexscript.js"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
@@ -16,12 +17,18 @@
         </header>
         <nav id = "main-nav" style = "margin-top: 5px;">
             <a href = "/homepage.html" style = "color: inherit; text-decoration: none">Home/About</a>
-            <a href = "/pokemon_list.html" style = "color: inherit; text-decoration: none">Poke&#769;dex</a>
+            <a href = "/pokedex.html" style = "color: inherit; text-decoration: none">Poke&#769;dex</a>
             <a href = "/fakemon_list.html" style = "color: inherit; text-decoration: none">Custom Fake&#769;mons</a>
         </nav>
         <h1>National Poke&#769;dex</h1>
         <p id="waiting-text" style="text-align: center;">Please wait for all Poke&#769;mon to load.</p>
+        <div id="pokemonSearch" style="display: none;">
+            <input type="text" id="searchBar" placeholder="Search Pokémon">
+        </div>
+        <br>
+        <p id="noResults" style="display: none;">No Poke&#769;mon found.</p>
         <div id="pokemon-container"></div>
+        <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
         <footer style="text-align: center;">
             <p>Poke&#769;mon and All Respective Names are Trademark & &copy; of Nintendo 1996-2026</p>
             <a href="https://github.com/INST377-UMD/cchung18-national-dex-plus"><img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.pngmart.com%2Ffiles%2F23%2FGithub-Logo-PNG-Photos.png&f=1&nofb=1&ipt=7234039cfbe081919fe99bdd5dd6aa61541f1cc45247e6104468d439b51eabdd&ipo=images" style="width: 30px;"></a>

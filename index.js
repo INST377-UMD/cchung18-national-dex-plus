@@ -1,7 +1,3 @@
-
-
-
-
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
@@ -27,12 +23,8 @@ app.get('/fakemon_list', (req, res) => {
     res.sendFile('public/fakemon_list.html', { root: __dirname });
 });
 
-app.get('/pokemon_list', (req, res) => {
-    res.sendFile('public/pokemon_list.html', { root: __dirname });
-});
-
-app.get('/pokemon_search', (req, res) => {
-    res.sendFile('public/pokemon_search.html', { root: __dirname });
+app.get('/pokedex', (req, res) => {
+    res.sendFile('public/pokedex.html', { root: __dirname });
 });
 
 app.get('/fakemons', async (req, res) => {
@@ -56,10 +48,10 @@ app.post('/fakemon', async (req, res) => {
     console.log('Attempting to add Fakemon');
     console.log(`Request: ${JSON.stringify(req.body)}`);
 
-    const fakemon_name = req.body.fakemonName;
-    const fakemon_type1 = req.body.firstType;
-    const fakemon_type2 = req.body.secondType;
-    const creator_initials = req.body.creatorInitials;
+    const fakemon_name = req.body.fakemon_name;
+    const fakemon_type1 = req.body.fakemon_type1;
+    const fakemon_type2 = req.body.fakemon_type2;
+    const creator_initials = req.body.creator_initials;
 
     const { data, error } = await supabase
         .from('fakemons')
@@ -91,6 +83,10 @@ app.get('/convert', async (req, res) => {
     const result = convert(10, "meters").to("feet");
 
     res.json(result);
+});
+
+app.use((req, res) => {
+    res.status(404).sendFile('public/404.html', { root: __dirname });
 });
 
 app.listen(port, () => {

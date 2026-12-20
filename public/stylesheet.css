@@ -1,16 +1,20 @@
 body {
-    background-color: #F7F7F7;
+    background-color: #EFEFEF;
     font-family: "Open Sans";
 }
 
 #pokemon-container {
     width: 100%;
     display: grid;
-    grid-template-columns: auto auto auto auto auto auto;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 8px;
+    justify-items: center;
 }
 
 .pokemon {
+    width: 100%;
+    max-width: 200px;
+    box-sizing: border-box;
     background-color: #DFDFDF;
     outline: 2px solid black;
     border-radius: 10px;
@@ -34,6 +38,11 @@ body {
     line-height: 0.6;
 }
 
+.pokemon h2 {
+    font-size: 16px;
+    line-height: 0.6;
+}
+
 #main-nav {
     background-color: #a3a3a3;
     color: black;
@@ -42,6 +51,7 @@ body {
     justify-content: space-evenly;
     align-items: center;
     font-size: 20px;
+    width: 100%;
 }
  
 #main-nav a {
@@ -52,7 +62,6 @@ body {
 
 #main-nav a:hover {
     background-color: #627C85;
-    color: white;
 }
 
 #overlay {
@@ -137,4 +146,28 @@ body {
 header {
     display: flex;
     align-items: center;
+}
+
+#backToTop {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1000;
+    background-color: #a3a3a3;
+}
+
+#backToTop:hover {
+    background-color: #627C85;
+}
+
+#searchBar {
+    width: 60%;
+    height: 30px;
 }
