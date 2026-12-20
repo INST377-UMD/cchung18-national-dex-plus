@@ -39,3 +39,4 @@ This website uses PokéAPI for Pokémon information and images. Documentation 
 - Bulbapedia links to each Pokémon on their side panel info.
 - Site settings, like dark mode and changing the number of Pokémon displayed per row in the Pokédex page.
 - Make site look better on mobile.
+- Make the Pokédex page look better on bigger screens.
