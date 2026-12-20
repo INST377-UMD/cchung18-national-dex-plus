@@ -213,8 +213,6 @@ function loadPokemonSlider() {
 
 // fakemon
 async function createFakemon() {
-    const fakemonName = document.getElementById('fakemonName').value;
-
     const firstTypeCheck = document.getElementById("firstType").value;
     const secondTypeCheck = document.getElementById("secondType").value;
 
@@ -223,22 +221,10 @@ async function createFakemon() {
         return;
     }
 
-    const result = await fetch('/fakemons');
-    const fakemons = await result.json();
-
-    const nameExists = fakemons.some((fakemon) =>
-        fakemon.fakemon_name.toLowerCase() === fakemonName.toLowerCase()
-    );
-
-    if (nameExists) {
-        alert("A Fakémon with that name already exists.");
-        return;
-    }
-
     await fetch(`/fakemon`, {
         method: 'POST',
         body: JSON.stringify({
-            fakemonName: `${fakemonName.charAt(0).toUpperCase()}${fakemonName.slice(1)}`,
+            fakemonName: `${document.getElementById('fakemonName').value.charAt(0).toUpperCase()}${document.getElementById('fakemonName').value.slice(1)}`,
             firstType: `${document.getElementById('firstType').value.charAt(0).toUpperCase()}${document.getElementById('firstType').value.slice(1)}`,
             secondType: `${document.getElementById('secondType').value.charAt(0).toUpperCase()}${document.getElementById('secondType').value.slice(1)}`,
             creatorInitials: `${document.getElementById('creatorInitials').value.toUpperCase()}`,
