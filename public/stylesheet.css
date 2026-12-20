@@ -108,9 +108,9 @@ body {
 }
 
 #close-panel-info {
-    position: absolute;
+    /* position: absolute;
     bottom: 0;
-    left: 0;
+    left: 0; */
     padding-left: 10px;
 }
 

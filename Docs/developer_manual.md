@@ -1,7 +1,7 @@
 (The following is written with the assumption that all of this will be done in Visual Studio Code)
 This website uses PokéAPI for Pokémon information and images. Documentation is available here https://pokeapi.co/v2.
 ### In order to modify this code on your own device:
-- You must first install the latest version of Node. This can be done at https://www.freecodecamp.org/news/node-version-manager-nvm-install-guide/.
+- You must first install and set up the latest version of Node. This can be done at https://www.freecodecamp.org/news/node-version-manager-nvm-install-guide/.
 - Clone this repo.
 - Right click the project folder and select "Open in Integrated Terminal".
 - In the terminal, type "npm init" and press enter. Make the description and author whatever you want, but keep everything else the same. Press enter once finished to finish the initialization process.
@@ -14,9 +14,8 @@ This website uses PokéAPI for Pokémon information and images. Documentation 
 `index.js` contains the following backend routes:
 - `GET /fakemons`: Reads Fakémons from Supabase
 - `POST /fakemon`: Writes Fakémons to Supabase
-`public/natdexscript.js` contains several GET requests to PokéAPI
 ### Setting up Supabase:
-- Go to https://supabase.com/. If you haven't, create an account and organization
+- Go to https://supabase.com/. If you haven't, create an account and organization using your GitHub account.
 - Create a new project. Under security, make sure everything but the third option is enabled.
 - In the side panel, go to Table Editor and create a new table. Disable RLS. Create four columns, named fakemon_name, fakemon_type1, fakemon_type2, and creator_initials. Set all of their types to varchar.
 - Create a .env file and create two variables called SUPABASE_URL and SUPABASE_KEY. Make sure that the .env file is in .gitignore. DO NOT COMMIT .ENV.
@@ -27,6 +26,8 @@ This website uses PokéAPI for Pokémon information and images. Documentation 
 - Find your repo and press Import.
 - Copy everything from .env. In Vercel, under Environment Variables, click the first text entry area and paste the things you copied from .env. Set environment type to Production and Preview (doesn't matter too much).
 - Click Create Project. In the next page, click Deploy.
+### Known bugs:
+- None
 ### Plans for future development:
 - Addition of all Pokémon after Pecharunt once Pokémon Winds and Waves releases, as well as any Pokémon after that.
 - The ability to filter and sort Pokémon on the Pokédex page.
@@ -37,3 +38,4 @@ This website uses PokéAPI for Pokémon information and images. Documentation 
 - Shiny Pokémon toggle.
 - Bulbapedia links to each Pokémon on their side panel info.
 - Site settings, like dark mode and changing the number of Pokémon displayed per row in the Pokédex page.
+- Make site look better on mobile.
